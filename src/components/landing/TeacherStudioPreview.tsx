@@ -74,7 +74,7 @@ export default function TeacherStudioPreview() {
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />
                 <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="ml-3 text-slate-500 text-xs font-mono">ED Teacher Studio</span>
+                <span className="ml-3 text-slate-500 text-xs font-mono">DE Teacher Studio</span>
               </div>
               <div className="flex">
                 {/* Sidebar */}

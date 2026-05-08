@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Check, Zap, Brain, Star } from "lucide-react";
+import Link from "next/link";
 
 const plans = [
   {
@@ -124,9 +125,11 @@ export default function PricingSection() {
                 ))}
               </ul>
 
-              <button className={`w-full py-4 rounded-2xl font-bold text-sm transition-all ${plan.ctaClass}`}>
-                {plan.cta}
-              </button>
+              <Link href="/login">
+                <button className={`w-full py-4 rounded-2xl font-bold text-sm transition-all ${plan.ctaClass}`}>
+                  {plan.cta}
+                </button>
+              </Link>
             </motion.div>
           ))}
         </div>

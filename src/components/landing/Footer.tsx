@@ -16,11 +16,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-purple flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                ED
-              </div>
+              <img src="/DE_Logo.png" alt="DE Logo" className="w-28 h-28 object-contain filter drop-shadow-md" />
               <div>
-                <p className="font-bold text-lg leading-tight">Education Over Digital</p>
+                <p className="font-bold text-lg leading-tight">Digital Education</p>
                 <p className="text-slate-500 text-xs">Visual Learning Platform</p>
               </div>
             </Link>
@@ -52,7 +50,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-          <p>© 2024 ED – Education Over Digital. All rights reserved.</p>
+          <p>© 2024 DE – Digital Education. All rights reserved.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Terms of Service</a>

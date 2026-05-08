@@ -32,7 +32,7 @@ const continueItems = [
 export default function StudentPage() {
   return (
     <div className="flex min-h-screen bg-slate-50 font-sans">
-      <Sidebar title="ED Student" subtitle="Visual Learning Hub" navItems={navItems} accentColor="from-brand-purple to-pink-500" />
+      <Sidebar title="DE Student" subtitle="Visual Learning Hub" navItems={navItems} accentColor="from-brand-purple to-pink-500" />
       <div className="flex-1 flex flex-col min-w-0">
         <DashboardHeader title="My Learning" subtitle="Welcome back, Aryan! 🔥 14-day streak" userName="Aryan Singh" userAvatar="https://i.pravatar.cc/80?img=11" />
         <main className="flex-1 p-8 space-y-8">

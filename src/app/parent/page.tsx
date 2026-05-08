@@ -30,7 +30,7 @@ export default function ParentPage() {
     <div className="flex min-h-screen bg-slate-50 font-sans">
       <Sidebar
         title="Parent Portal"
-        subtitle="ED Progress Tracker"
+        subtitle="DE Progress Tracker"
         navItems={navItems}
         accentColor="from-brand-purple to-brand-blue"
       />

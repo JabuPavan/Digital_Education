@@ -24,9 +24,7 @@ export default function Sidebar({ title, subtitle, navItems, accentColor = "from
       {/* Brand */}
       <div className="p-6 border-b border-slate-100">
         <Link href="/" className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${accentColor} flex items-center justify-center text-white font-bold shadow-lg`}>
-            ED
-          </div>
+          <img src="/DE_Logo.png" alt="DE Logo" className="w-14 h-14 object-contain filter drop-shadow-sm" />
           <div>
             <p className="font-bold text-sm text-slate-900 leading-tight">{title}</p>
             <p className="text-xs text-slate-500">{subtitle}</p>

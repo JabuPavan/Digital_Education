@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Play, Sparkles, Globe, Brain } from "lucide-react";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -38,14 +39,18 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <button className="px-8 py-4 rounded-2xl bg-brand-blue text-white font-bold text-lg shadow-xl shadow-brand-blue/30 hover:scale-105 transition-transform flex items-center gap-3">
-              Explore Visual Lessons
-              <Play className="w-5 h-5 fill-current" />
-            </button>
-            <button className="px-8 py-4 rounded-2xl glass font-bold text-lg hover:bg-white transition-all flex items-center gap-3 border border-slate-200">
-              For Schools
-              <Globe className="w-5 h-5 text-brand-blue" />
-            </button>
+            <Link href="/login">
+              <button className="px-8 py-4 rounded-2xl bg-brand-blue text-white font-bold text-lg shadow-xl shadow-brand-blue/30 hover:scale-105 transition-transform flex items-center gap-3">
+                Explore Visual Lessons
+                <Play className="w-5 h-5 fill-current" />
+              </button>
+            </Link>
+            <Link href="/login">
+              <button className="px-8 py-4 rounded-2xl glass font-bold text-lg hover:bg-white transition-all flex items-center gap-3 border border-slate-200">
+                For Schools
+                <Globe className="w-5 h-5 text-brand-blue" />
+              </button>
+            </Link>
           </div>
 
           <div className="mt-12 flex items-center gap-8 grayscale opacity-50">

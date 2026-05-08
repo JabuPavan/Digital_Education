@@ -39,7 +39,7 @@ export default function CTASection() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  href="/super-admin"
+                  href="/login"
                   className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-brand-cyan text-slate-900 font-bold text-lg shadow-2xl shadow-brand-cyan/30 hover:bg-white transition-colors"
                 >
                   Start Free Trial

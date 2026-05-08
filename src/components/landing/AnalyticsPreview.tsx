@@ -44,8 +44,10 @@ export default function AnalyticsPreview() {
           {/* Top bar */}
           <div className="flex items-center justify-between px-8 py-5 border-b border-slate-100">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-brand-blue flex items-center justify-center text-white font-bold text-sm">ED</div>
-              <span className="font-bold text-slate-900">Super Admin Analytics</span>
+              <div className="bg-white p-0.5 rounded-lg border border-slate-100 shadow-sm">
+                <img src="/DE_Logo.png" alt="DE Logo" className="w-8 h-8 object-contain" />
+              </div>
+              <span className="font-bold text-slate-900">DE Dashboard Analytics</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />

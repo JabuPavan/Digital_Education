@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ED – Education Over Digital",
+  title: "DE – Digital Education",
   description: "Transforming Traditional Education into Visual Digital Learning. Next-generation school learning ecosystem.",
 };
 

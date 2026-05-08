@@ -36,14 +36,14 @@ export default function SuperAdminPage() {
     <div className="flex min-h-screen bg-slate-50 font-sans">
       <Sidebar
         title="Super Admin"
-        subtitle="ED Control Panel"
+        subtitle="DE Control Panel"
         navItems={navItems}
         accentColor="from-brand-blue to-brand-purple"
       />
       <div className="flex-1 flex flex-col min-w-0">
         <DashboardHeader
           title="Global Overview"
-          subtitle="ED – Education Over Digital · Super Admin"
+          subtitle="DE – Digital Education · Super Admin"
           userName="Super Admin"
         />
 

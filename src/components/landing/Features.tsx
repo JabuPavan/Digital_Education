@@ -49,7 +49,7 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Why Choose <span className="text-brand-blue">ED?</span>
+            Why Choose <span className="text-brand-blue">DE?</span>
           </h2>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             We are redefining how the next generation learns by combining high-end 

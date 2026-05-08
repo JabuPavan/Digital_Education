@@ -7,14 +7,14 @@ const testimonials = [
     name: "Dr. Priya Sharma",
     role: "Principal, Delhi Public School",
     avatar: "https://i.pravatar.cc/80?img=47",
-    quote: "ED transformed our classrooms. Students who used to sleep through lectures now compete to finish lessons first. The 3D simulations are absolutely mind-blowing.",
+    quote: "DE transformed our classrooms. Students who used to sleep through lectures now compete to finish lessons first. The 3D simulations are absolutely mind-blowing.",
     rating: 5,
   },
   {
     name: "Rahul Mehra",
     role: "Parent of Class 8 Student",
     avatar: "https://i.pravatar.cc/80?img=12",
-    quote: "For the first time, my son is excited about science. He explained the circulatory system to me using what he learned on ED. The parent dashboard keeps me fully informed.",
+    quote: "For the first time, my son is excited about science. He explained the circulatory system to me using what he learned on DE. The parent dashboard keeps me fully informed.",
     rating: 5,
   },
   {
@@ -50,7 +50,7 @@ export default function Testimonials() {
             Loved by <span className="text-gradient">Educators Everywhere</span>
           </h2>
           <p className="text-lg text-slate-500 max-w-2xl mx-auto">
-            Real words from real schools, parents, and teachers who are transforming education with ED.
+            Real words from real schools, parents, and teachers who are transforming education with DE.
           </p>
         </motion.div>
 

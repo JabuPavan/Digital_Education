@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { Globe, Link as LinkIcon, Mail, Play } from "lucide-react";
 
 const links = {
@@ -9,49 +10,63 @@ const links = {
 };
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-slate-950 text-white pt-20 pb-10">
+    <footer className="bg-slate-950 text-white pt-24 pb-12 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 mb-20">
           {/* Brand */}
-          <div className="md:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-6">
-              <img src="/DE_Logo.png" alt="DE Logo" className="w-28 h-28 object-contain filter drop-shadow-md" />
+          <div className="lg:col-span-2">
+            <Link href="/" className="flex items-center gap-4 mb-8 group">
+              <div className="relative w-20 h-20 transition-transform duration-500 group-hover:scale-110">
+                <Image 
+                  src="/DE_Logo.png" 
+                  alt="DE Logo" 
+                  fill
+                  className="object-contain filter drop-shadow-md" 
+                />
+              </div>
               <div>
-                <p className="font-bold text-lg leading-tight">Digital Education</p>
-                <p className="text-slate-500 text-xs">Visual Learning Platform</p>
+                <p className="font-bold text-2xl tracking-tight leading-tight">Digital Education</p>
+                <p className="text-brand-blue text-sm font-medium">Visual Learning Platform</p>
               </div>
             </Link>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-8">
-              Transforming Traditional Education into Visual Digital Learning for the next generation of students.
+            <p className="text-slate-400 text-base leading-relaxed max-w-sm mb-10">
+              Transforming Traditional Education into Visual Digital Learning for the next generation of students and forward-thinking schools.
             </p>
-            <div className="flex gap-3">
+            <div className="flex gap-4">
               {[Globe, LinkIcon, Mail, Play].map((Icon, i) => (
-                <a key={i} href="#" className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all">
-                  <Icon className="w-4 h-4" />
+                <a key={i} href="#" className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:bg-brand-blue/20 hover:border-brand-blue/30 transition-all duration-300">
+                  <Icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
           </div>
 
           {/* Links */}
-          {Object.entries(links).map(([section, items]) => (
-            <div key={section}>
-              <h4 className="font-bold text-white mb-6 text-sm uppercase tracking-widest">{section}</h4>
-              <ul className="space-y-3">
-                {items.map(item => (
-                  <li key={item}>
-                    <a href="#" className="text-slate-400 text-sm hover:text-white transition-colors">{item}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="lg:col-span-3 grid grid-cols-2 md:grid-cols-3 gap-10">
+            {Object.entries(links).map(([section, items]) => (
+              <div key={section}>
+                <h4 className="font-bold text-white mb-8 text-xs uppercase tracking-[0.2em]">{section}</h4>
+                <ul className="space-y-4">
+                  {items.map(item => (
+                    <li key={item}>
+                      <a href="#" className="text-slate-400 text-sm hover:text-white transition-colors flex items-center group">
+                        <span className="w-0 h-px bg-brand-blue mr-0 transition-all group-hover:w-3 group-hover:mr-2" />
+                        {item}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-          <p>© 2024 DE – Digital Education. All rights reserved.</p>
-          <div className="flex gap-6">
+        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500 font-medium">
+          <p>© {currentYear} DE – Digital Education. All rights reserved.</p>
+          <div className="flex gap-8">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
             <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>

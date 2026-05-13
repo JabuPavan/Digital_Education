@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { TrendingUp, Users, BookOpen, Award } from "lucide-react";
 
 const stats = [
@@ -44,8 +45,8 @@ export default function AnalyticsPreview() {
           {/* Top bar */}
           <div className="flex items-center justify-between px-8 py-5 border-b border-slate-100">
             <div className="flex items-center gap-3">
-              <div className="bg-white p-0.5 rounded-lg border border-slate-100 shadow-sm">
-                <img src="/DE_Logo.png" alt="DE Logo" className="w-8 h-8 object-contain" />
+              <div className="bg-white p-0.5 rounded-lg border border-slate-100 shadow-sm relative w-8 h-8 overflow-hidden">
+                <Image src="/DE_Logo.png" alt="DE Logo" fill className="object-contain" />
               </div>
               <span className="font-bold text-slate-900">DE Dashboard Analytics</span>
             </div>

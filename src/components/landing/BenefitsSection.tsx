@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-import { School, UserCheck, BarChart3, Shield, BookOpen, Bell, LineChart, Trophy, Clock, Star } from "lucide-react";
+import Image from "next/image";
+import { School, UserCheck, BarChart3, Shield, Clock, LineChart, Trophy, Bell } from "lucide-react";
 
 const schoolBenefits = [
   { icon: School, title: "Multi-Class Management", desc: "Organize students, teachers, subjects, and timetables from one clean dashboard." },
@@ -22,9 +23,9 @@ function BenefitCard({ icon: Icon, title, desc, accent }: { icon: React.ElementT
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="flex items-start gap-4 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300"
+      className="flex items-start gap-4 p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 group"
     >
-      <div className={`w-12 h-12 rounded-xl ${accent} flex items-center justify-center text-white flex-shrink-0 shadow-lg`}>
+      <div className={`w-12 h-12 rounded-xl ${accent} flex items-center justify-center text-white flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform`}>
         <Icon className="w-6 h-6" />
       </div>
       <div>
@@ -61,12 +62,13 @@ export default function BenefitsSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative rounded-[3rem] overflow-hidden shadow-2xl border border-slate-100"
+            className="relative rounded-[3rem] overflow-hidden shadow-2xl border border-slate-100 aspect-[4/3] group"
           >
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=900"
               alt="School Dashboard"
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-blue/20 to-transparent" />
           </motion.div>
@@ -79,12 +81,13 @@ export default function BenefitsSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative rounded-[3rem] overflow-hidden shadow-2xl border border-slate-100 order-last lg:order-first"
+            className="relative rounded-[3rem] overflow-hidden shadow-2xl border border-slate-100 order-last lg:order-first aspect-[4/3] group"
           >
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=900"
               alt="Parent Dashboard"
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-brand-purple/20 to-transparent" />
           </motion.div>

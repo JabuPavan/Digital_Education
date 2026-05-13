@@ -1,9 +1,10 @@
 "use client";
+import React, { useState } from "react";
 import Sidebar from "@/components/dashboard/Sidebar";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import { motion } from "framer-motion";
 import {
-  LayoutDashboard, BookOpen, Trophy, Flame, Play, Star,
+  LayoutDashboard, BookOpen, Trophy, Play,
   BarChart3, HelpCircle, CheckCircle,
 } from "lucide-react";
 
@@ -30,32 +31,47 @@ const continueItems = [
 ];
 
 export default function StudentPage() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen bg-slate-50 font-sans">
-      <Sidebar title="DE Student" subtitle="Visual Learning Hub" navItems={navItems} accentColor="from-brand-purple to-pink-500" />
-      <div className="flex-1 flex flex-col min-w-0">
-        <DashboardHeader title="My Learning" subtitle="Welcome back, Aryan! 🔥 14-day streak" userName="Aryan Singh" userAvatar="https://i.pravatar.cc/80?img=11" />
-        <main className="flex-1 p-8 space-y-8">
+      <Sidebar 
+        title="DE Student" 
+        subtitle="Visual Learning Hub" 
+        navItems={navItems} 
+        accentColor="from-brand-purple to-pink-500" 
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <DashboardHeader 
+          title="My Learning" 
+          subtitle="Welcome back, Aryan! 🔥 14-day streak" 
+          userName="Aryan Singh" 
+          userAvatar="https://i.pravatar.cc/80?img=11" 
+          onMenuClick={() => setIsSidebarOpen(true)}
+        />
+        <main className="flex-1 p-4 md:p-8 space-y-8 overflow-y-auto">
 
           {/* XP & Streak Banner */}
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="bg-gradient-to-r from-brand-purple via-brand-blue to-brand-cyan rounded-2xl p-6 text-white flex flex-wrap gap-6 items-center justify-between">
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="bg-gradient-to-r from-brand-purple via-brand-blue to-brand-cyan rounded-2xl p-6 text-white flex flex-col sm:flex-row gap-6 items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl">🎯</div>
+              <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-white/20 flex items-center justify-center text-2xl md:text-3xl shadow-lg">🎯</div>
               <div>
-                <p className="text-white/70 text-sm font-medium">Total XP Earned</p>
-                <p className="text-4xl font-bold">4,820 XP</p>
+                <p className="text-white/70 text-[10px] md:text-sm font-medium uppercase tracking-wider">Total XP Earned</p>
+                <p className="text-2xl md:text-4xl font-bold">4,820 XP</p>
               </div>
             </div>
-            <div className="flex gap-6">
+            <div className="flex gap-4 md:gap-6">
               {[
                 { icon: "🔥", label: "14", sub: "Day Streak" },
                 { icon: "🏆", label: "12", sub: "Badges" },
                 { icon: "⭐", label: "Level 8", sub: "Scholar" },
               ].map(s => (
                 <div key={s.sub} className="text-center">
-                  <p className="text-2xl mb-1">{s.icon}</p>
-                  <p className="font-bold text-lg leading-none">{s.label}</p>
-                  <p className="text-white/60 text-xs">{s.sub}</p>
+                  <p className="text-xl md:text-2xl mb-1">{s.icon}</p>
+                  <p className="font-bold text-base md:text-lg leading-none">{s.label}</p>
+                  <p className="text-white/60 text-[10px]">{s.sub}</p>
                 </div>
               ))}
             </div>
@@ -64,8 +80,8 @@ export default function StudentPage() {
           {/* Continue Learning */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
             <h2 className="font-bold text-slate-900 text-lg mb-4">Continue Learning</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {continueItems.map((item, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {continueItems.map((item) => (
                 <div key={item.title} className="bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
                   <div className="h-32 bg-gradient-to-br from-slate-800 to-slate-900 relative flex items-center justify-center">
                     <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -92,7 +108,7 @@ export default function StudentPage() {
           {/* Subjects Grid */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <h2 className="font-bold text-slate-900 text-lg mb-4">My Subjects</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {subjects.map(s => (
                 <div key={s.name} className="bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-lg transition-shadow cursor-pointer group">
                   <div className="flex items-center gap-3 mb-4">
@@ -114,10 +130,10 @@ export default function StudentPage() {
           {/* Recent Badges */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-white rounded-2xl border border-slate-100 p-6">
             <h2 className="font-bold text-slate-900 mb-5">Recent Achievements</h2>
-            <div className="flex gap-4 flex-wrap">
+            <div className="flex gap-3 md:gap-4 flex-wrap">
               {["🥇 Math Master", "🔬 Science Explorer", "📖 Book Worm", "🔥 Streak Legend", "⚡ Quiz Champion", "🌟 Top Scorer"].map(badge => (
-                <div key={badge} className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-slate-900 to-slate-700 text-white text-sm font-semibold shadow-lg">
-                  <CheckCircle className="w-4 h-4 text-brand-cyan" />
+                <div key={badge} className="flex items-center gap-2 px-3 md:px-4 py-2 rounded-full bg-gradient-to-r from-slate-900 to-slate-700 text-white text-[10px] md:text-sm font-semibold shadow-lg">
+                  <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-brand-cyan" />
                   {badge}
                 </div>
               ))}

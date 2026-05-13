@@ -4,7 +4,7 @@ import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import StatCard from "@/components/dashboard/StatCard";
 import { motion } from "framer-motion";
 import {
-  LayoutDashboard, Users, BookOpen, BarChart3, Clock,
+  LayoutDashboard, BookOpen, BarChart3, Clock,
   Trophy, Bell, Calendar, CheckCircle, AlertCircle, Play
 } from "lucide-react";
 
@@ -25,7 +25,11 @@ const performanceData = [
   { subject: "Computer Science", score: 95, watchTime: "4h 10m", status: "Excellent" },
 ];
 
+import { useState } from "react";
+
 export default function ParentPage() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen bg-slate-50 font-sans">
       <Sidebar
@@ -33,16 +37,19 @@ export default function ParentPage() {
         subtitle="DE Progress Tracker"
         navItems={navItems}
         accentColor="from-brand-purple to-brand-blue"
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <DashboardHeader
           title="Parent Dashboard"
           subtitle="Monitoring Aryan Singh's Progress"
           userName="Rahul Mehra"
           userAvatar="https://i.pravatar.cc/80?img=12"
+          onMenuClick={() => setIsSidebarOpen(true)}
         />
 
-        <main className="flex-1 p-8 space-y-8">
+        <main className="flex-1 p-4 md:p-8 space-y-8 overflow-y-auto">
           {/* Stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             <StatCard title="Total Watch Time" value="41h 50m" change="+12%" icon={Clock} iconColor="bg-brand-blue" delay={0} />
@@ -137,7 +144,7 @@ export default function ParentPage() {
             transition={{ delay: 0.6 }}
             className="bg-white rounded-2xl border border-slate-100 overflow-hidden"
           >
-            <div className="p-6 border-b border-slate-100">
+            <div className="p-4 md:p-6 border-b border-slate-100">
               <h2 className="font-bold text-slate-900">Recent Learning Activity</h2>
             </div>
             <div className="divide-y divide-slate-50">
@@ -147,15 +154,15 @@ export default function ParentPage() {
                 { activity: "Started 'Ancient Civilizations'", subject: "History", time: "Yesterday", icon: Play, color: "bg-brand-blue" },
                 { activity: "Low score in 'Fraction Quiz'", subject: "Math", time: "2 days ago", icon: AlertCircle, color: "bg-red-500" },
               ].map((item, i) => (
-                <div key={i} className="p-4 flex items-center gap-4 hover:bg-slate-50 transition-colors">
-                  <div className={`w-10 h-10 rounded-xl ${item.color} flex items-center justify-center text-white`}>
+                <div key={i} className="p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:bg-slate-50 transition-colors">
+                  <div className={`w-10 h-10 rounded-xl ${item.color} flex items-center justify-center text-white flex-shrink-0`}>
                     <item.icon className="w-5 h-5" />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-bold text-slate-900">{item.activity}</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-bold text-slate-900 truncate">{item.activity}</p>
                     <p className="text-xs text-slate-500">{item.subject} · {item.time}</p>
                   </div>
-                  <button className="text-xs font-bold text-brand-blue hover:underline">View Details</button>
+                  <button className="text-xs font-bold text-brand-blue hover:underline whitespace-nowrap self-end sm:self-auto">View Details</button>
                 </div>
               ))}
             </div>

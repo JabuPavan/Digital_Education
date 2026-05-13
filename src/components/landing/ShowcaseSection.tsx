@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Play, Zap, Eye, Layers } from "lucide-react";
 
 export default function ShowcaseSection() {
@@ -33,10 +34,11 @@ export default function ShowcaseSection() {
             className="group relative rounded-[2.5rem] overflow-hidden bg-white border border-slate-100 shadow-xl hover:shadow-2xl transition-all duration-500"
           >
             <div className="relative h-72 overflow-hidden">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=900"
                 alt="2D Learning"
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
               <div className="absolute top-4 left-4">
@@ -68,10 +70,11 @@ export default function ShowcaseSection() {
             className="group relative rounded-[2.5rem] overflow-hidden bg-slate-900 border border-slate-800 shadow-xl hover:shadow-2xl transition-all duration-500"
           >
             <div className="relative h-72 overflow-hidden">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=900"
                 alt="3D Simulation"
-                className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
+                fill
+                className="object-cover opacity-80 group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent" />
               <div className="absolute top-4 left-4">

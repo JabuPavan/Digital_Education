@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { Bell, Search, Menu } from "lucide-react";
+import Link from "next/link";
+import { Bell, Search, Menu, ArrowLeft } from "lucide-react";
 
 interface DashboardHeaderProps {
   title: string;
@@ -39,6 +40,16 @@ export default function DashboardHeader({ title, subtitle, userName = "Admin", u
           />
         </div>
 
+        {/* Exit to Website */}
+        <Link 
+          href="/" 
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-150 hover:bg-slate-100 text-slate-600 hover:text-slate-900 font-bold text-[10px] md:text-xs transition-all active:scale-95 shadow-sm"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Exit to Website</span>
+          <span className="sm:hidden">Exit</span>
+        </Link>
+
         {/* Notifications */}
         <button className="relative w-9 h-9 md:w-10 md:h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors">
           <Bell className="w-4 h-4 md:w-5 md:h-5" />
@@ -49,7 +60,7 @@ export default function DashboardHeader({ title, subtitle, userName = "Admin", u
         <div className="flex items-center gap-2 md:gap-3 cursor-pointer group">
           {userAvatar ? (
             <div className="relative w-8 h-8 md:w-9 md:h-9 rounded-xl overflow-hidden border border-slate-100">
-              <Image src={userAvatar} alt={userName} fill className="object-cover group-hover:scale-110 transition-transform" />
+              <Image src={userAvatar} alt={userName} fill sizes="36px" className="object-cover group-hover:scale-110 transition-transform" />
             </div>
           ) : (
             <div className="w-8 h-8 md:w-9 md:h-9 rounded-xl bg-brand-blue text-white flex items-center justify-center font-bold text-xs md:text-sm shadow-sm group-hover:shadow-md transition-all">

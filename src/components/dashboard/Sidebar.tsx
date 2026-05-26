@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { LucideIcon, X } from "lucide-react";
+import { LucideIcon, X, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface NavItem {
@@ -21,16 +21,22 @@ interface SidebarProps {
   onClose?: () => void;
 }
 
-export default function Sidebar({ title, subtitle, navItems, isOpen, onClose }: SidebarProps) {
-  const pathname = usePathname();
+interface SidebarContentProps {
+  title: string;
+  subtitle: string;
+  navItems: NavItem[];
+  pathname: string;
+  onClose?: () => void;
+}
 
-  const SidebarContent = () => (
+function SidebarContent({ title, subtitle, navItems, pathname, onClose }: SidebarContentProps) {
+  return (
     <>
       {/* Brand */}
       <div className="p-6 border-b border-slate-100 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
           <div className="relative w-14 h-14 transition-transform group-hover:scale-110 duration-300">
-            <Image src="/DE_Logo.png" alt="DE Logo" fill className="object-contain filter drop-shadow-sm" />
+            <Image src="/DE_Logo.png" alt="DE Logo" fill sizes="32px" className="object-contain filter drop-shadow-sm" />
           </div>
           <div>
             <p className="font-bold text-sm text-slate-900 leading-tight">{title}</p>
@@ -69,18 +75,32 @@ export default function Sidebar({ title, subtitle, navItems, isOpen, onClose }: 
 
       {/* Footer */}
       <div className="p-4 border-t border-slate-100">
-        <Link href="/" className="flex items-center gap-2 text-xs text-slate-400 hover:text-slate-600 transition-colors">
-          ← Back to Home
+        <Link 
+          href="/" 
+          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300 transition-all active:scale-[0.98]"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Main Website
         </Link>
       </div>
     </>
   );
+}
+
+export default function Sidebar({ title, subtitle, navItems, isOpen, onClose }: SidebarProps) {
+  const pathname = usePathname();
 
   return (
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-72 min-h-screen bg-white border-r border-slate-100 flex-col shadow-sm sticky top-0">
-        <SidebarContent />
+        <SidebarContent 
+          title={title} 
+          subtitle={subtitle} 
+          navItems={navItems} 
+          pathname={pathname} 
+          onClose={onClose} 
+        />
       </aside>
 
       {/* Mobile Drawer */}
@@ -101,7 +121,13 @@ export default function Sidebar({ title, subtitle, navItems, isOpen, onClose }: 
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="absolute inset-y-0 left-0 w-72 bg-white flex flex-col shadow-2xl"
             >
-              <SidebarContent />
+              <SidebarContent 
+                title={title} 
+                subtitle={subtitle} 
+                navItems={navItems} 
+                pathname={pathname} 
+                onClose={onClose} 
+              />
             </motion.aside>
           </div>
         )}
@@ -109,4 +135,3 @@ export default function Sidebar({ title, subtitle, navItems, isOpen, onClose }: 
     </>
   );
 }
-

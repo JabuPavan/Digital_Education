@@ -59,7 +59,7 @@ export default function LoginPage() {
         >
           <Link href="/" className="flex items-center gap-4 mb-12 group">
             <div className="relative w-24 h-24 transition-transform duration-500 group-hover:scale-110">
-              <Image src="/DE_Logo.png" alt="DE Logo" fill className="object-contain filter drop-shadow-md" priority />
+              <Image src="/DE_Logo.png" alt="DE Logo" fill sizes="(max-width: 768px) 160px, 192px" className="object-contain filter drop-shadow-md" priority />
             </div>
             <span className="font-bold text-3xl tracking-tight">
               Digital <span className="text-brand-blue">Education</span>
@@ -119,7 +119,7 @@ export default function LoginPage() {
         >
           <div className="text-center mb-10 lg:hidden">
             <div className="relative w-24 h-24 mx-auto mb-4">
-              <Image src="/DE_Logo.png" alt="DE Logo" fill className="object-contain filter drop-shadow-md" />
+              <Image src="/DE_Logo.png" alt="DE Logo" fill sizes="160px" className="object-contain filter drop-shadow-md" />
             </div>
           </div>
 

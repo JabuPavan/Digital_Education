@@ -66,7 +66,7 @@ export default function TeacherPermissionsPanel({ isOpen, onClose }: TeacherPerm
                           >
                             <div className="flex items-center gap-4">
                               <div className="relative w-12 h-12 rounded-xl overflow-hidden shadow-sm">
-                                <Image src={teacher.avatar} alt={teacher.name} fill className="object-cover" />
+                                <Image src={teacher.avatar} alt={teacher.name} fill sizes="48px" className="object-cover" />
                               </div>
                               <div className="text-left">
                                 <p className="font-bold text-slate-900">{teacher.name}</p>
@@ -92,7 +92,7 @@ export default function TeacherPermissionsPanel({ isOpen, onClose }: TeacherPerm
                     <div className="flex flex-col items-center text-center space-y-4">
                       <button onClick={() => setSelectedTeacher(null)} className="self-start text-xs font-bold text-brand-purple hover:underline mb-2">← Back to List</button>
                       <div className="relative w-24 h-24 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-                        <Image src={selectedTeacher.avatar} alt={selectedTeacher.name} fill className="object-cover" />
+                        <Image src={selectedTeacher.avatar} alt={selectedTeacher.name} fill sizes="96px" className="object-cover" />
                       </div>
                       <div>
                         <h3 className="text-2xl font-bold text-slate-900">{selectedTeacher.name}</h3>

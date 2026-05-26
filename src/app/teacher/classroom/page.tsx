@@ -210,13 +210,13 @@ export default function ClassroomPage() {
 
                 <div className="flex items-center gap-3">
                   {[
-                    { id: "notes", icon: PenTool, label: "Notes" },
-                    { id: "quiz", icon: HelpCircle, label: "Quiz" },
-                    { id: "students", icon: Users, label: "Students" },
+                    { id: "notes" as const, icon: PenTool, label: "Notes" },
+                    { id: "quiz" as const, icon: HelpCircle, label: "Quiz" },
+                    { id: "students" as const, icon: Users, label: "Students" },
                   ].map(btn => (
                     <button 
                       key={btn.id}
-                      onClick={() => setActivePanel(activePanel === btn.id ? null : btn.id as any)}
+                      onClick={() => setActivePanel(activePanel === btn.id ? null : btn.id)}
                       className={cn(
                         "flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all border",
                         activePanel === btn.id ? "bg-white text-slate-950 border-white" : "bg-white/5 text-slate-400 border-white/5 hover:bg-white/10"

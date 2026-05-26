@@ -38,7 +38,7 @@ export default function SplashScreen() {
 
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 10, opacity: 10, y: 0 }}
+            animate={{ scale: 5, opacity: 1, y: 0 }}
             transition={{ duration: 1.8, ease: "easeOut" }}
             className="relative w-40 h-40 md:w-56 md:h-56 z-10"
           >
